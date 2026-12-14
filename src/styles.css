@@ -1,35 +1,50 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ * Keep every @import in this top block. Never @import a remote URL: web fonts are loaded
+ * with a <link> in src/routes/__root.tsx and named in the --font-* tokens below.
  */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "katex/dist/katex.min.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * Design system: a watercolor sky. Sky blue melts into sunny yellow and blush pink,
+ * surfaces are shiny frosted glass. All colors are oklch tokens; components use the
+ * semantic classes only.
  */
 
+@theme {
+  --shadow-glow: 0 14px 34px -12px oklch(0.58 0.16 250 / 0.5);
+  --shadow-sun: 0 14px 34px -12px oklch(0.8 0.17 85 / 0.65);
+  --shadow-soft: 0 20px 50px -24px oklch(0.45 0.12 255 / 0.35);
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.8s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-14px) rotate(3deg);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
 @theme inline {
+  --font-display: "Fraunces", "Tiro Devanagari Hindi", Georgia, serif;
+  --font-sans: "Nunito", "Hind", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -57,6 +72,14 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
+  --color-sun: var(--sun);
+  --color-sun-warm: var(--sun-warm);
+  --color-sun-foreground: var(--sun-foreground);
+  --color-blush: var(--blush);
+  --color-blush-deep: var(--blush-deep);
+  --color-paper: var(--paper);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -73,31 +96,44 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  --background: oklch(0.975 0.02 232);
+  --foreground: oklch(0.27 0.08 258);
+  --paper: oklch(1 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --card-foreground: oklch(0.27 0.08 258);
+  --popover: oklch(0.995 0.006 232);
+  --popover-foreground: oklch(0.27 0.08 258);
+  --primary: oklch(0.55 0.17 252);
+  --primary-foreground: oklch(0.995 0.005 232);
+  --secondary: oklch(0.94 0.045 232);
+  --secondary-foreground: oklch(0.32 0.1 256);
+  --muted: oklch(0.95 0.025 232);
+  --muted-foreground: oklch(0.46 0.07 255);
+  --accent: oklch(0.95 0.08 95);
+  --accent-foreground: oklch(0.34 0.08 75);
+  --destructive: oklch(0.58 0.22 22);
+  --destructive-foreground: oklch(0.99 0.005 20);
+  --border: oklch(0.88 0.045 235);
+  --input: oklch(0.86 0.05 235);
+  --ring: oklch(0.62 0.16 250);
+
+  --sky: oklch(0.8 0.11 235);
+  --sky-deep: oklch(0.62 0.17 248);
+  --sun: oklch(0.9 0.16 96);
+  --sun-warm: oklch(0.84 0.17 78);
+  --sun-foreground: oklch(0.3 0.08 70);
+  --blush: oklch(0.86 0.09 8);
+  --blush-deep: oklch(0.7 0.16 8);
+
+  --gradient-ink: linear-gradient(100deg, var(--sky-deep) 0%, var(--primary) 30%, var(--blush-deep) 62%, var(--sun-warm) 100%);
+  --gradient-wash: linear-gradient(135deg, color-mix(in oklab, var(--sky) 55%, transparent), color-mix(in oklab, var(--blush) 50%, transparent) 55%, color-mix(in oklab, var(--sun) 60%, transparent));
+
+  --chart-1: var(--sky-deep);
+  --chart-2: var(--blush-deep);
+  --chart-3: var(--sun-warm);
+  --chart-4: var(--primary);
+  --chart-5: var(--sky);
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.129 0.042 264.695);
   --sidebar-primary: oklch(0.208 0.042 265.755);
@@ -108,49 +144,215 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
-}
-
 @layer base {
   * {
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Frosted, shiny glass surface that lets the painted sky show through. */
+@utility glass {
+  background: linear-gradient(
+    150deg,
+    color-mix(in oklab, var(--paper) 86%, transparent),
+    color-mix(in oklab, var(--paper) 62%, transparent)
+  );
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid color-mix(in oklab, var(--paper) 85%, transparent);
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 1px 0 color-mix(in oklab, var(--paper) 95%, transparent);
+}
+
+/* Headline ink that runs from blue through pink to yellow, like wet paint. */
+@utility text-watercolor {
+  background-image: var(--gradient-ink);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft, irregular paint blob used behind icons. */
+@utility blob {
+  border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
+  background-image: var(--gradient-wash);
+  box-shadow: inset 0 2px 6px color-mix(in oklab, var(--paper) 80%, transparent);
+}
+
+/* A moving glint across buttons. */
+@utility btn-shine {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      color-mix(in oklab, var(--paper) 55%, transparent) 50%,
+      transparent 65%
+    );
+    background-size: 220% 100%;
+    animation: var(--animate-shimmer);
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after,
+  .animate-float {
+    animation: none;
+  }
+}
+
+/* Rendered AI answers, notes and courses. */
+.md {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  font-family: var(--font-display);
+  line-height: 1.25;
+  margin: 1.4em 0 0.5em;
+  color: var(--foreground);
+}
+.md h1 {
+  font-size: 1.7rem;
+}
+.md h2 {
+  font-size: 1.35rem;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid color-mix(in oklab, var(--sun) 70%, transparent);
+}
+.md h3 {
+  font-size: 1.12rem;
+  color: var(--primary);
+}
+.md p,
+.md ul,
+.md ol,
+.md blockquote,
+.md table,
+.md pre {
+  margin: 0.7em 0;
+}
+.md ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.md ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+.md li {
+  margin: 0.25em 0;
+}
+.md a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.md strong {
+  font-weight: 800;
+}
+.md blockquote {
+  border-left: 4px solid var(--blush-deep);
+  background: color-mix(in oklab, var(--blush) 22%, transparent);
+  padding: 0.6em 1em;
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+.md code {
+  background: color-mix(in oklab, var(--sky) 25%, transparent);
+  padding: 0.1em 0.35em;
+  border-radius: 0.35rem;
+  font-size: 0.92em;
+}
+.md pre {
+  background: var(--foreground);
+  color: var(--primary-foreground);
+  padding: 1em;
+  border-radius: 0.9rem;
+  overflow-x: auto;
+}
+.md pre code {
+  background: none;
+  padding: 0;
+}
+.md table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  width: 100%;
+}
+.md th,
+.md td {
+  border: 1px solid var(--border);
+  padding: 0.45em 0.7em;
+  text-align: left;
+}
+.md th {
+  background: color-mix(in oklab, var(--sky) 28%, transparent);
+}
+.md hr {
+  border: 0;
+  border-top: 1px dashed var(--border);
+  margin: 1.5em 0;
+}
+.md .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2em 0;
+}
+
+/* Printing: only the chosen document goes on paper. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: white;
+    border: 0;
+    box-shadow: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  @page {
+    margin: 14mm;
   }
 }
