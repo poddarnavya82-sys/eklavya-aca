@@ -1,0 +1,71 @@
+import {
+  Camera,
+  Compass,
+  FileText,
+  GraduationCap,
+  Home,
+  MapPin,
+  NotebookPen,
+  Route as RouteIcon,
+} from "lucide-react";
+
+// Every page of the app, in the order of the three-dots menu.
+export const NAV = [
+  { to: "/", icon: Home, en: "Home", hi: "होम", descEn: "", descHi: "" },
+  {
+    to: "/doubts",
+    icon: Camera,
+    en: "Ask a Doubt",
+    hi: "डाउट पूछें",
+    descEn: "Click a photo of any question and get a step-by-step answer.",
+    descHi: "किसी भी सवाल की फोटो डालें और स्टेप-बाय-स्टेप हल पाएं।",
+  },
+  {
+    to: "/course-builder",
+    icon: RouteIcon,
+    en: "Course Builder",
+    hi: "कोर्स बिल्डर",
+    descEn: "Type any topic and get a full week-by-week course with resources.",
+    descHi: "कोई भी टॉपिक लिखें और हफ्ते-दर-हफ्ते पूरा कोर्स पाएं।",
+  },
+  {
+    to: "/notes",
+    icon: NotebookPen,
+    en: "Notes Builder",
+    hi: "नोट्स बिल्डर",
+    descEn: "Neat notes for any chapter, ready to download.",
+    descHi: "किसी भी चैप्टर के साफ़ नोट्स, डाउनलोड के लिए तैयार।",
+  },
+  {
+    to: "/resume",
+    icon: FileText,
+    en: "Resume Builder",
+    hi: "रिज़्यूमे बिल्डर",
+    descEn: "Fill a simple form and download your resume.",
+    descHi: "आसान फॉर्म भरें और अपना रिज़्यूमे डाउनलोड करें।",
+  },
+  {
+    to: "/stream-finder",
+    icon: Compass,
+    en: "Stream Finder",
+    hi: "स्ट्रीम फाइंडर",
+    descEn: "A 10-question quiz that shows which stream suits you.",
+    descHi: "10 सवालों का क्विज़ जो बताए कौन सी स्ट्रीम आपके लिए सही है।",
+  },
+  {
+    to: "/courses",
+    icon: GraduationCap,
+    en: "Courses & Fees",
+    hi: "कोर्स और फीस",
+    descEn: "Batches, books and fees for your class.",
+    descHi: "आपकी क्लास के बैच, किताबें और फीस।",
+  },
+  {
+    to: "/contact",
+    icon: MapPin,
+    en: "Location & Contact",
+    hi: "पता और संपर्क",
+    descEn: "Address, map, timings and phone numbers.",
+    descHi: "पता, नक्शा, समय और फोन नंबर।",
+  },
+] as const;
