@@ -6,7 +6,9 @@ import { HIGHLIGHTS, INSTITUTE, OFFERINGS, formatRupees } from "./institute";
 type InputPart =
   | { type: "input_text"; text: string }
   | { type: "input_image"; image_url: string; detail: "auto" };
-export type InputItem = { role: "user" | "assistant"; content: string | InputPart[] };
+export type InputItem =
+  | { type: "message"; role: "user"; content: string | InputPart[] }
+  | { type: "message"; role: "assistant"; content: string };
 
 function instituteFacts(): string {
   const offerings = OFFERINGS.map((o) => {
@@ -72,7 +74,7 @@ Then one "## Week N: title" section per week, each with: Goals, Lessons in order
 ## Where to go next
 Keep it practical so the student never wonders what to do next.`;
       const text = `Topic: ${req.topic}\nLevel: ${req.level}\nLength: ${req.weeks} week(s)`;
-      return { instructions, input: [{ role: "user", content: text }] };
+      return { instructions, input: [{ type: "message", role: "user", content: text }] };
     }
     case "notes": {
       const style = {
@@ -86,13 +88,13 @@ Keep it practical so the student never wonders what to do next.`;
 Task: write study notes the student can print. Style: ${style}
 Start with "# topic". End with "## Quick recap" (5 points) and "## Practice questions" (5 questions without answers).`;
       const text = `Topic: ${req.topic}${req.subject ? `\nSubject: ${req.subject}` : ""}`;
-      return { instructions, input: [{ role: "user", content: text }] };
+      return { instructions, input: [{ type: "message", role: "user", content: text }] };
     }
     case "resume": {
       const instructions = `${base}
 
 Task: write the "Career Objective" for this student's resume from their details: 2 or 3 honest sentences, first person without "I", no made-up achievements. Always write it in English, because resumes are in English. Output only the objective text, no heading, no Markdown, no quotes.`;
-      return { instructions, input: [{ role: "user", content: req.details }] };
+      return { instructions, input: [{ type: "message", role: "user", content: req.details }] };
     }
     case "doubt": {
       const instructions = `${base}
@@ -100,9 +102,10 @@ Task: write the "Career Objective" for this student's resume from their details:
 Task: solve the student's doubt. If a picture is attached, first read the question from it and restate it in one line; if it cannot be read, ask for a clearer photo. Then solve step by step, show the final answer clearly, and end with one tip or a similar question to try.`;
       const last = req.messages.length - 1;
       const input = req.messages.map((message, index): InputItem => {
-        if (message.role === "assistant") return { role: "assistant", content: message.text };
+        if (message.role === "assistant") return { type: "message", role: "assistant", content: message.text };
         if (index === last && req.image) {
           return {
+            type: "message",
             role: "user",
             content: [
               { type: "input_text", text: message.text || "Please solve the question in this picture." },
@@ -110,7 +113,7 @@ Task: solve the student's doubt. If a picture is attached, first read the questi
             ],
           };
         }
-        return { role: "user", content: message.text || "(picture)" };
+        return { type: "message", role: "user", content: message.text || "(picture)" };
       });
       return { instructions, input };
     }
