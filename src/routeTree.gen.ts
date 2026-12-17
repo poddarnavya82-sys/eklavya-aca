@@ -10,11 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CourseBuilderRouteImport } from './routes/course-builder'
+import { Route as CoursesRouteImport } from './routes/courses'
+import { Route as DoubtsRouteImport } from './routes/doubts'
+import { Route as NotesRouteImport } from './routes/notes'
+import { Route as ResumeRouteImport } from './routes/resume'
+import { Route as StreamFinderRouteImport } from './routes/stream-finder'
 import { Route as ApiAiRouteImport } from './routes/api/ai'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CourseBuilderRoute = CourseBuilderRouteImport.update({
+  id: '/course-builder',
+  path: '/course-builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesRoute = CoursesRouteImport.update({
+  id: '/courses',
+  path: '/courses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoubtsRoute = DoubtsRouteImport.update({
+  id: '/doubts',
+  path: '/doubts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotesRoute = NotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResumeRoute = ResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StreamFinderRoute = StreamFinderRouteImport.update({
+  id: '/stream-finder',
+  path: '/stream-finder',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAiRoute = ApiAiRouteImport.update({
@@ -25,27 +67,83 @@ const ApiAiRoute = ApiAiRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/course-builder': typeof CourseBuilderRoute
+  '/courses': typeof CoursesRoute
+  '/doubts': typeof DoubtsRoute
+  '/notes': typeof NotesRoute
+  '/resume': typeof ResumeRoute
+  '/stream-finder': typeof StreamFinderRoute
   '/api/ai': typeof ApiAiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/course-builder': typeof CourseBuilderRoute
+  '/courses': typeof CoursesRoute
+  '/doubts': typeof DoubtsRoute
+  '/notes': typeof NotesRoute
+  '/resume': typeof ResumeRoute
+  '/stream-finder': typeof StreamFinderRoute
   '/api/ai': typeof ApiAiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/course-builder': typeof CourseBuilderRoute
+  '/courses': typeof CoursesRoute
+  '/doubts': typeof DoubtsRoute
+  '/notes': typeof NotesRoute
+  '/resume': typeof ResumeRoute
+  '/stream-finder': typeof StreamFinderRoute
   '/api/ai': typeof ApiAiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/ai'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/course-builder'
+    | '/courses'
+    | '/doubts'
+    | '/notes'
+    | '/resume'
+    | '/stream-finder'
+    | '/api/ai'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/ai'
-  id: '__root__' | '/' | '/api/ai'
+  to:
+    | '/'
+    | '/contact'
+    | '/course-builder'
+    | '/courses'
+    | '/doubts'
+    | '/notes'
+    | '/resume'
+    | '/stream-finder'
+    | '/api/ai'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/course-builder'
+    | '/courses'
+    | '/doubts'
+    | '/notes'
+    | '/resume'
+    | '/stream-finder'
+    | '/api/ai'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
+  CourseBuilderRoute: typeof CourseBuilderRoute
+  CoursesRoute: typeof CoursesRoute
+  DoubtsRoute: typeof DoubtsRoute
+  NotesRoute: typeof NotesRoute
+  ResumeRoute: typeof ResumeRoute
+  StreamFinderRoute: typeof StreamFinderRoute
   ApiAiRoute: typeof ApiAiRoute
 }
 
@@ -56,6 +154,55 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/course-builder': {
+      id: '/course-builder'
+      path: '/course-builder'
+      fullPath: '/course-builder'
+      preLoaderRoute: typeof CourseBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses': {
+      id: '/courses'
+      path: '/courses'
+      fullPath: '/courses'
+      preLoaderRoute: typeof CoursesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doubts': {
+      id: '/doubts'
+      path: '/doubts'
+      fullPath: '/doubts'
+      preLoaderRoute: typeof DoubtsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notes': {
+      id: '/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof NotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resume': {
+      id: '/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof ResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stream-finder': {
+      id: '/stream-finder'
+      path: '/stream-finder'
+      fullPath: '/stream-finder'
+      preLoaderRoute: typeof StreamFinderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/ai': {
@@ -70,6 +217,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
+  CourseBuilderRoute: CourseBuilderRoute,
+  CoursesRoute: CoursesRoute,
+  DoubtsRoute: DoubtsRoute,
+  NotesRoute: NotesRoute,
+  ResumeRoute: ResumeRoute,
+  StreamFinderRoute: StreamFinderRoute,
   ApiAiRoute: ApiAiRoute,
 }
 export const routeTree = rootRouteImport
