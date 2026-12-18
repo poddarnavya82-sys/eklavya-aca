@@ -80,6 +80,7 @@
   --color-blush: var(--blush);
   --color-blush-deep: var(--blush-deep);
   --color-paper: var(--paper);
+  --color-success: var(--success);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -125,6 +126,7 @@
   --sun-foreground: oklch(0.3 0.08 70);
   --blush: oklch(0.86 0.09 8);
   --blush-deep: oklch(0.7 0.16 8);
+  --success: oklch(0.6 0.15 152);
 
   --gradient-ink: linear-gradient(100deg, var(--sky-deep) 0%, var(--primary) 30%, var(--blush-deep) 62%, var(--sun-warm) 100%);
   --gradient-wash: linear-gradient(135deg, color-mix(in oklab, var(--sky) 55%, transparent), color-mix(in oklab, var(--blush) 50%, transparent) 55%, color-mix(in oklab, var(--sun) 60%, transparent));
@@ -279,6 +281,8 @@
 }
 .md strong {
   font-weight: 800;
+  background: linear-gradient(transparent 58%, color-mix(in oklab, var(--sun) 75%, transparent) 58%);
+  padding: 0 0.15em;
 }
 .md blockquote {
   border-left: 4px solid var(--blush-deep);

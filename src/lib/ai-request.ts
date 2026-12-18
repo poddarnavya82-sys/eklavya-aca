@@ -27,7 +27,13 @@ export const aiRequestSchema = z.discriminatedUnion("task", [
     profile: profileSchema,
     topic: z.string().trim().min(2).max(200),
     subject: z.string().trim().max(60),
-    style: z.enum(["short", "detailed", "qa"]),
+    style: z.enum(["short", "detailed", "qa", "report"]),
+  }),
+  z.object({
+    task: z.literal("visual"),
+    profile: profileSchema,
+    topic: z.string().trim().min(2).max(200),
+    kind: z.enum(["mindmap", "infographic", "poster"]),
   }),
   z.object({
     task: z.literal("resume"),

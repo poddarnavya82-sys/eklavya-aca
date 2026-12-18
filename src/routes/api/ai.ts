@@ -28,10 +28,10 @@ export const Route = createFileRoute("/api/ai")({
         const parsed = aiRequestSchema.safeParse(body);
         if (!parsed.success) return fail("failed", 400);
 
-        const { instructions, input } = buildPrompt(parsed.data);
+        const { instructions, input, format } = buildPrompt(parsed.data);
         try {
           const stream = await streamResponse(
-            { model: "openai/gpt-6.1-sol", instructions, input },
+            { model: "openai/gpt-6.1-sol", instructions, input, ...(format ? { text: { format } } : {}) },
             { signal: request.signal },
           );
           const encoder = new TextEncoder();
