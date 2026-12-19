@@ -7,9 +7,17 @@ export async function captureElement(element: HTMLElement): Promise<HTMLCanvasEl
   const { toCanvas } = await import("html-to-image");
   const width = element.offsetWidth;
   const height = element.offsetHeight;
-  const pixelRatio = Math.max(0.5, Math.min(2, Math.sqrt(MAX_PIXELS / (width * height))));
-  // Paper white behind see-through parts of the exported picture.
-  const options = { pixelRatio, backgroundColor: "#ffffff", width, height };
+  // Sharp enough to print even when made on a small phone screen.
+  const wanted = Math.min(4, Math.max(2, 1600 / width));
+  const pixelRatio = Math.max(0.4, Math.min(wanted, Math.sqrt(MAX_PIXELS / (width * height)), 16000 / height));
+  const options = {
+    pixelRatio,
+    // Paper white behind see-through parts of the exported picture.
+    backgroundColor: "#ffffff",
+    width,
+    height,
+    filter: (node: HTMLElement) => !node.classList?.contains("no-print"),
+  };
   // Safari leaves pictures out of the first capture.
   if (element.querySelector("img")) await toCanvas(element, options);
   return toCanvas(element, options);

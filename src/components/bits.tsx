@@ -1,11 +1,7 @@
 // Small pieces shared by the pages.
-import { Download, Loader2, MessageCircle, Printer, Square, type LucideIcon } from "lucide-react";
-import { useRef, type RefObject } from "react";
+import { MessageCircle, type LucideIcon } from "lucide-react";
 
-import { Markdown } from "@/components/Markdown";
-import { Button } from "@/components/ui/button";
 import type { AiErrorCode } from "@/lib/ai-request";
-import { downloadHtml } from "@/lib/download";
 import { formatRupees, whatsappLink, type Offering } from "@/lib/institute";
 import { useProfile } from "@/lib/profile";
 
@@ -45,62 +41,6 @@ export function AiError({ code }: { code: AiErrorCode }) {
     <p role="alert" className="no-print mb-4 rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-bold text-destructive">
       {message}
     </p>
-  );
-}
-
-export function DocActions({ title, target }: { title: string; target: RefObject<HTMLDivElement | null> }) {
-  const { t } = useProfile();
-  return (
-    <div className="no-print mt-6 flex flex-wrap gap-3">
-      <Button
-        variant="sky"
-        className="h-11 px-6"
-        onClick={() => {
-          const element = target.current;
-          if (element) void downloadHtml(title, element.innerHTML);
-        }}
-      >
-        <Download aria-hidden /> {t("Download", "डाउनलोड करें")}
-      </Button>
-      <Button variant="outline" className="h-11 rounded-full px-6 font-bold" onClick={() => window.print()}>
-        <Printer aria-hidden /> {t("Print / Save as PDF", "प्रिंट / PDF सेव करें")}
-      </Button>
-    </div>
-  );
-}
-
-/** A course or notes being written by the AI, with download buttons once it is finished. */
-export function AiDocument(props: {
-  title: string;
-  text: string;
-  loading: boolean;
-  error: AiErrorCode | null;
-  onStop: () => void;
-}) {
-  const { t } = useProfile();
-  const ref = useRef<HTMLDivElement>(null);
-  if (!props.text && !props.loading && !props.error) return null;
-  return (
-    <section className="glass mt-6 rounded-3xl p-5 sm:p-8" aria-live="polite">
-      {props.error && <AiError code={props.error} />}
-      {props.loading && (
-        <div className="no-print mb-4 flex items-center gap-3 text-sm font-bold text-primary">
-          <Loader2 className="size-5 animate-spin" aria-hidden />
-          <span>{t("Eklavya Guru is writing…", "एकलव्य गुरु लिख रहे हैं…")}</span>
-          <Button size="sm" variant="outline" className="ml-auto rounded-full" onClick={props.onStop}>
-            <Square aria-hidden /> {t("Stop", "रोकें")}
-          </Button>
-        </div>
-      )}
-      {props.text && (
-        <>
-          <div ref={ref} className="print-area">
-            <Markdown text={props.text} />
-          </div>
-          {!props.loading && <DocActions title={props.title} target={ref} />}
-        </>
-      )}
-    </section>
   );
 }
 
