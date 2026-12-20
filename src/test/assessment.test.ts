@@ -31,3 +31,39 @@ describe("courses follow the student's class", () => {
     expect(offeringsForClass(3).map((o) => o.id)).not.toContain("c6-10");
   });
 });
+
+import { courseProgress, parseCourse, type SavedCourse } from "@/lib/course";
+
+describe("course certificate", () => {
+  const q = (answer: number) => ({ question: "q", options: ["a", "b", "c", "d"], answer, explanation: "e" });
+  const raw = JSON.stringify({
+    title: "T",
+    overview: "o",
+    prerequisites: [],
+    weeks: [{ title: "w", lesson: "l", tasks: ["one", "two"], freeResources: [], paidResources: [], quiz: [q(1)] }],
+    finalTest: [q(0), q(1), q(2), q(3), q(0)],
+    nextSteps: [],
+  });
+  let n = 0;
+  const course = parseCourse(raw, () => `t${n++}`);
+  const base = (): SavedCourse => {
+    if (!course) throw new Error("course did not parse");
+    return { id: "c", createdAt: "", completedAt: null, course, done: {}, quiz: {}, finalAnswers: {}, finalSubmitted: false };
+  };
+  const allDone = () => Object.fromEntries(base().course.weeks.flatMap((w) => w.tasks.map((task) => [task.id, true])));
+
+  it("is given only when every to-do is ticked and the final test is passed with 60%", () => {
+    const pass = { "0": 0, "1": 1, "2": 2, "3": 0, "4": 3 }; // 3 of 5 right = 60%
+    expect(courseProgress({ ...base(), done: allDone(), finalAnswers: pass, finalSubmitted: true }).complete).toBe(true);
+    expect(courseProgress({ ...base(), done: allDone(), finalAnswers: pass, finalSubmitted: false }).complete).toBe(false);
+    expect(courseProgress({ ...base(), done: {}, finalAnswers: pass, finalSubmitted: true }).complete).toBe(false);
+    const fail = { "0": 0, "1": 1, "2": 0, "3": 0, "4": 3 }; // 2 of 5 = 40%
+    const failed = courseProgress({ ...base(), done: allDone(), finalAnswers: fail, finalSubmitted: true });
+    expect(failed.finalPercent).toBe(40);
+    expect(failed.complete).toBe(false);
+  });
+
+  it("rejects a cut-off answer from the AI", () => {
+    expect(parseCourse(raw.slice(0, 80), () => "x")).toBeNull();
+  });
+});
