@@ -7,6 +7,7 @@ import {
   MapPin,
   NotebookPen,
   Route as RouteIcon,
+  Timer,
 } from "lucide-react";
 
 // Every page of the app, in the order of the three-dots menu.
@@ -51,6 +52,14 @@ export const NAV = [
     hi: "स्ट्रीम फाइंडर",
     descEn: "A 10-question quiz that shows which stream suits you.",
     descHi: "10 सवालों का क्विज़ जो बताए कौन सी स्ट्रीम आपके लिए सही है।",
+  },
+  {
+    to: "/study-timer",
+    icon: Timer,
+    en: "Study Timer",
+    hi: "स्टडी टाइमर",
+    descEn: "Focus timer matched to your class with breaks and streaks.",
+    descHi: "आपकी क्लास के हिसाब से फोकस टाइमर, ब्रेक और रोज़ की स्ट्रीक।",
   },
   {
     to: "/courses",
